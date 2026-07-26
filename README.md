@@ -197,7 +197,18 @@ Example:
 - User Profile Analytics
 
 ---
+# 👨‍💻 Author
 
+**Shantanu Singh Karki**
+
+Computer Science Engineering Student  
+Amity University, Mohali
+
+GitHub:
+https://github.com/shantanukarki
+
+LinkedIn:
+https://www.linkedin.com/in/shantanu-singh-karki-993a0b27a/ 
 
 ---
 
