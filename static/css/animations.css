@@ -1,0 +1,165 @@
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes gradientShift {
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+/* Floating Animation */
+
+@keyframes float {
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* Fade Up */
+
+@keyframes fadeUp {
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* Glow Pulse */
+
+@keyframes glow {
+
+    0%{
+
+        box-shadow:0 0 10px rgba(108,99,255,.2);
+
+    }
+
+    50%{
+
+        box-shadow:
+        0 0 35px rgba(108,99,255,.45),
+        0 0 70px rgba(0,229,255,.25);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 10px rgba(108,99,255,.2);
+
+    }
+
+}
+
+/* Background Aurora */
+
+body{
+
+    background:
+
+    linear-gradient(
+    -45deg,
+    #050816,
+    #0A1124,
+    #081B36,
+    #111827
+    );
+
+    background-size:400% 400%;
+
+    animation:gradientShift 18s ease infinite;
+
+    position:relative;
+
+}
+
+/* Floating Background Blob */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:500px;
+
+    height:500px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle,
+    rgba(108,99,255,.25),
+    transparent 70%);
+
+    top:-150px;
+
+    right:-150px;
+
+    filter:blur(70px);
+
+    z-index:-1;
+
+}
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:450px;
+
+    height:450px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle,
+    rgba(0,229,255,.18),
+    transparent 70%);
+
+    bottom:-150px;
+
+    left:-150px;
+
+    filter:blur(80px);
+
+    z-index:-1;
+
+}

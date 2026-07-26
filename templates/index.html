@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}
+HomeAdvisor AI
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/how_it_works.css') }}">
+
+<link rel="stylesheet" 
+    href="{{ url_for('static', filename='css/why_choose.css') }}">
+
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/project_metrics.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+{% include "components/hero.html" %}
+
+{% include "components/how_it_works.html" %}
+
+{% include "components/stats.html" %}
+
+{% include "components/features.html" %}
+
+{% include "components/why_choose.html" %}
+
+{% include "components/dashboard_preview.html" %}
+
+{% endblock %}

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <h1>📊 Analytics Dashboard</h1>
+
+    <p>
+        Your HomeAdvisor AI prediction analytics.
+    </p>
+
+    <div class="dashboard-grid">
+
+        <!-- Total Predictions -->
+        <div class="dashboard-card">
+
+            <h3>Total Predictions</h3>
+
+            <span id="totalPredictions">0</span>
+
+        </div>
+
+        <!-- Average Price -->
+        <div class="dashboard-card">
+
+            <h3>Average Price</h3>
+
+            <span id="averagePrice">£0</span>
+
+        </div>
+
+        <!-- Average Confidence -->
+        <div class="dashboard-card">
+
+            <h3>Average Confidence</h3>
+
+            <span id="averageConfidence">0%</span>
+
+        </div>
+
+        <!-- Investment -->
+        <div class="dashboard-card">
+
+            <h3>Investment Score</h3>
+
+            <span id="averageInvestment">0/10</span>
+
+        </div>
+
+        <!-- Highest -->
+        <div class="dashboard-card">
+
+            <h3>Highest Prediction</h3>
+
+            <span id="highestPrice">£0</span>
+
+        </div>
+
+        <!-- Lowest -->
+        <div class="dashboard-card">
+
+            <h3>Lowest Prediction</h3>
+
+            <span id="lowestPrice">£0</span>
+
+        </div>
+
+        <!-- Accuracy -->
+        <div class="dashboard-card">
+
+            <h3>AI Accuracy</h3>
+
+            <span id="accuracyScore">0%</span>
+
+        </div>
+
+        <!-- Status -->
+        <div class="dashboard-card">
+
+            <h3>AI Status</h3>
+
+            <span id="aiStatus">Online</span>
+
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-grid">
+
+        <div class="chart-card">
+
+            <h3>Price Trend</h3>
+
+            <canvas id="priceChart"></canvas>
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>Risk Distribution</h3>
+
+            <canvas id="riskChart"></canvas>
+
+        </div>
+
+    </div>
+
+    <!-- Prediction Table -->
+    <section class="prediction-history">
+
+        <div class="table-header">
+
+            <h2>Recent Predictions</h2>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>Price</th>
+
+                        <th>Confidence</th>
+
+                        <th>Investment</th>
+
+                        <th>Risk</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="predictionTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

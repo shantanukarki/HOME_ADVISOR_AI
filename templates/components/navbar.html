@@ -1,0 +1,33 @@
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <a href="/" class="logo">
+
+            <span class="logo-icon">🏠</span>
+
+            <span class="logo-text">HomeAdvisor AI</span>
+
+        </a>
+
+        <ul class="nav-links">
+
+            <li><a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+
+            <li><a href="/predict" class="{% if '/predict' in request.path %}active{% endif %}">Predict</a></li>
+
+            <li><a href="/dashboard" class="{% if '/dashboard' in request.path %}active{% endif %}">Dashboard</a></li>
+
+            <li><a href="/about" class="{% if '/about' in request.path %}active{% endif %}">About</a></li>
+
+        </ul>
+
+        <a href="/predict" class="btn btn-primary">
+
+            Predict Now →
+
+        </a>
+
+    </div>
+
+</nav>

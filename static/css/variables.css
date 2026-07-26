@@ -1,0 +1,40 @@
+:root{
+
+    /* Backgrounds */
+    --bg-primary:#081120;
+    --bg-secondary:#111827;
+    --bg-card:#1E293B;
+    --bg-hover:#273449;
+
+    /* Brand */
+    --primary:#38BDF8;
+    --primary-dark:#0EA5E9;
+
+    /* Status */
+    --success:#22C55E;
+    --warning:#F59E0B;
+    --danger:#EF4444;
+
+    /* Text */
+    --text:#F8FAFC;
+    --text-light:#CBD5E1;
+    --text-muted:#94A3B8;
+
+    /* Borders */
+    --border:#334155;
+
+    /* Radius */
+    --radius:18px;
+
+    /* Shadows */
+    --shadow:
+        0 10px 30px rgba(0,0,0,.35);
+
+    --shadow-hover:
+        0 18px 40px rgba(0,0,0,.45);
+
+    /* Animation */
+
+    --transition:.30s ease;
+
+}

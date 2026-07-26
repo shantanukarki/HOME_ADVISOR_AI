@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result{% endblock %}
+
+{% block content %}
+
+<section class="result-page">
+
+    <div class="result-card">
+
+        <h2>🏠 AI Prediction Result</h2>
+
+        <h1 class="price">
+            $ {{ "{:,.2f}".format(prediction) }}
+        </h1>
+
+        <div class="info-box">
+            <h3>Confidence</h3>
+            <p>{{ confidence }}%</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Estimated Price Range</h3>
+            <p>
+                $ {{ "{:,.2f}".format(lower_price) }}
+                -
+                $ {{ "{:,.2f}".format(upper_price) }}
+            </p>
+        </div>
+
+        <div class="info-box">
+            <h3>Investment Score</h3>
+            <p>{{ investment_score }}/10</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Investment Grade</h3>
+            <p>{{ investment_grade }}</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Risk Level</h3>
+            <p>{{ risk.level }}</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Risk Message</h3>
+            <p>{{ risk.message }}</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Recommendation</h3>
+            <p>{{ recommendation.action }}</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Recommendation Reason</h3>
+            <p>{{ recommendation.reason }}</p>
+        </div>
+
+        <a href="/predict" class="btn-primary">
+            Predict Another House
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

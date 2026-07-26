@@ -1,0 +1,407 @@
+{% extends "base.html" %}
+
+{% block title %}AI House Price Prediction{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/predict.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="predict-page">
+
+    <div class="predict-container">
+
+        <!-- LEFT PANEL -->
+
+        <div class="form-panel">
+
+            <div class="page-tag">
+                🤖 AI Powered Prediction
+            </div>
+
+            <h1>
+                House Price
+                <span>Prediction</span>
+            </h1>
+
+            <p class="subtitle">
+                Enter the important property details below.
+                Our AI model will estimate the market value,
+                confidence score and investment potential.
+            </p>
+
+            <form method="POST" id="predictionForm">
+
+                <div class="input-grid">
+            
+                    <div class="input-box">
+                        <label>⭐ Overall Quality</label>
+                        <input
+                            type="number"
+                            min="1"
+                            max="10"
+                            name="OverallQual"
+                            required
+                            placeholder="1 - 10">
+                    </div>
+            
+                    <div class="input-box">
+                        <label>📐 Living Area (sq ft)</label>
+                        <input
+                            type="number"
+                            name="GrLivArea"
+                            required
+                            placeholder="2200">
+                    </div>
+            
+                    <div class="input-box">
+                        <label>🚗 Garage Cars</label>
+                        <input
+                            type="number"
+                            name="GarageCars"
+                            required
+                            placeholder="2">
+                    </div>
+            
+                    <div class="input-box">
+                        <label>🏠 Garage Area</label>
+                        <input
+                            type="number"
+                            name="GarageArea"
+                            required
+                            placeholder="500">
+                    </div>
+            
+                    <div class="input-box">
+                        <label>🏗 Basement Area</label>
+                        <input
+                            type="number"
+                            name="TotalBsmtSF"
+                            required
+                            placeholder="1200">
+                    </div>
+            
+                    <div class="input-box">
+                        <label>🌳 Lot Area</label>
+                        <input
+                            type="number"
+                            name="LotArea"
+                            required
+                            placeholder="9000">
+                    </div>
+            
+                    <div class="input-box">
+                        <label>📅 Year Built</label>
+                        <input
+                            type="number"
+                            name="YearBuilt"
+                            required
+                            placeholder="2008">
+                    </div>
+            
+                    <div class="input-box">
+                        <label>🛁 Bathrooms</label>
+                        <input
+                            type="number"
+                            name="FullBath"
+                            required
+                            placeholder="2">
+                    </div>
+            
+                    <div class="input-box full-width">
+                        <label>🛏 Total Rooms</label>
+                        <input
+                            type="number"
+                            name="TotRmsAbvGrd"
+                            required
+                            placeholder="8">
+                    </div>
+            
+                </div>
+            
+                <button
+                    type="submit"
+                    class="predict-btn">
+            
+                    🚀 Predict House Price
+            
+                </button>
+            
+            </form>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+
+        <div class="preview-panel">
+
+            <div id="predictionLoader" class="prediction-loader hidden">
+
+                <div class="loader-card">
+            
+                    <div class="loader-spinner"></div>
+            
+                    <h3>HomeAdvisor AI is analysing...</h3>
+            
+                    <p id="loaderStatus">
+                        Preparing data...
+                    </p>
+            
+                </div>
+            
+            </div>
+
+            <div class="glass-preview">
+        
+                <!-- Header -->
+        
+                <div class="preview-header">
+        
+                    <span class="status"></span>
+        
+                    <span>AI Valuation Engine</span>
+        
+                </div>
+        
+                <!-- Price -->
+        
+                <div class="preview-price">
+        
+                    <h2 id="livePrice">$ -----</h2>
+        
+                </div>
+        
+                <div class="divider"></div>
+        
+                <!-- Prediction Summary -->
+        
+                <div class="stats-grid">
+        
+                    <div class="stat-card">
+
+                        <h4>Confidence</h4>
+                    
+                        <div class="confidence-ring">
+                    
+                            <svg width="120" height="120">
+                    
+                                <circle
+                                    class="ring-bg"
+                                    cx="60"
+                                    cy="60"
+                                    r="50">
+                                </circle>
+                    
+                                <circle
+                                    id="confidenceCircle"
+                                    class="ring-progress"
+                                    cx="60"
+                                    cy="60"
+                                    r="50">
+                                </circle>
+                    
+                            </svg>
+                    
+                            <div
+                                id="confidenceValue"
+                                class="ring-text">
+                    
+                                0%
+                    
+                            </div>
+                    
+                        </div>
+                    
+                    </div>
+        
+                    <div class="stat-card">
+        
+                        <small>Investment</small>
+        
+                        <strong id="investmentScore">--/10</strong>
+        
+                    </div>
+        
+                    <div class="stat-card">
+        
+                        <small>Risk</small>
+        
+                        <strong id="riskLevel">--</strong>
+        
+                    </div>
+        
+                    <div class="stat-card">
+        
+                        <small>Recommendation</small>
+        
+                        <strong id="recommendation">--</strong>
+        
+                    </div>
+        
+                </div>
+        
+                <div class="divider"></div>
+        
+                <!-- Price Range -->
+        
+                <div class="preview-item">
+        
+                    <span>Lower Estimate</span>
+        
+                    <strong id="lowerPrice">$ -----</strong>
+        
+                </div>
+        
+                <div class="preview-item">
+        
+                    <span>Upper Estimate</span>
+        
+                    <strong id="upperPrice">$ -----</strong>
+        
+                </div>
+        
+                <div class="divider"></div>
+        
+                <!-- AI Summary -->
+        
+                <div class="ai-note">
+        
+                    <h3>🧠 AI Summary</h3>
+        
+                    <p id="liveInsight">
+        
+                        Waiting for prediction...
+        
+                    </p>
+        
+                </div>
+        
+                <!-- Top Features -->
+        
+                <div class="feature-box">
+        
+                    <h3>📈 Top AI Factors</h3>
+        
+                    <div id="featureList">
+        
+                        Waiting for prediction...
+        
+                    </div>
+        
+                </div>
+        
+                <!-- Similar Houses -->
+        
+                <div class="feature-box">
+        
+                    <h3>🏠 Similar Houses</h3>
+        
+                    <div id="similarHouses">
+        
+                        Waiting...
+        
+                    </div>
+        
+                </div>
+        
+                <!-- History -->
+        
+                <div class="feature-box">
+        
+                    <h3>🕒 Recent Predictions</h3>
+        
+                    <div id="historyList">
+        
+                        No predictions yet.
+        
+                    </div>
+        
+                </div>
+        
+            </div>
+        
+        </div>    
+
+    </div>
+
+</section>
+
+<div class="chat-container">
+
+    <h2>🤖 HomeAdvisor AI Assistant</h2>
+
+    <p class="chat-subtitle">
+
+        Ask questions about the latest prediction or use the quick suggestions below.
+
+    </p>
+
+    <div class="quick-questions">
+
+        <button onclick="askQuickQuestion('Why is the predicted price high?')">
+            💰 Why is the price high?
+        </button>
+
+        <button onclick="askQuickQuestion('Is this a good investment?')">
+            📈 Is this a good investment?
+        </button>
+
+        <button onclick="askQuickQuestion('Why is the confidence score like this?')">
+            🎯 Explain confidence
+        </button>
+
+        <button onclick="askQuickQuestion('Which features affected the prediction the most?')">
+            🧠 Top AI Factors
+        </button>
+
+    </div>
+
+    <div id="chatMessages" class="chat-messages">
+
+        <div class="ai-message">
+
+            👋 Hello!
+
+            <br><br>
+
+            Predict a property first, then ask me anything about the result.
+
+        </div>
+
+    </div>
+
+    <div class="chat-input">
+
+        <input
+
+            id="chatInput"
+
+            type="text"
+
+            placeholder="Ask about this prediction...">
+
+        <button
+
+            onclick="sendMessage()"
+
+            type="button">
+
+            🚀 Ask AI
+
+        </button>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+{% endblock %}
