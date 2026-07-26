@@ -200,16 +200,16 @@ Example:
 
 # 👨‍💻 Author
 
-**Harminder Singh Johal**
+**Shantanu Singh Karki**
 
-Mechanical Engineering Student  
-Punjab Engineering College, Chandigarh
+Computer Science Engineering Student  
+Amity University, Mohali
 
 GitHub:
-https://github.com/Harminder79-dot
+https://github.com/shantanukarki
 
 LinkedIn:
-https://www.linkedin.com/in/harminder-johal-29188741b/
+https://www.linkedin.com/in/shantanu-singh-karki-993a0b27a/
 
 ---
 
