@@ -199,7 +199,7 @@ Example:
 ---
 # 👨‍💻 Author
 
-**Shantanu Singh Karki**
+**Shantanu Singh**
 
 Computer Science Engineering Student  
 Amity University, Mohali
